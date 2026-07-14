@@ -10,15 +10,14 @@ from src.core.envs.KuaiRand_Pure.preprocessing_kuairand import get_df_data
 
 sys.path.extend([".", "./src", "./src/DeepCTR-Torch", "./src/tianshou"])
 from src.core.envs.BaseData import BaseData, get_distance_mat
+from src.core.util.project_paths import get_dataset_root
 
-# ROOTPATH = os.path.dirname(__file__)
-ROOTPATH = "data/KuaiRand_Pure"
+ROOTPATH = get_dataset_root("KuaiRand_Pure")
 DATAPATH = os.path.join(ROOTPATH, "data_raw")
 PRODATAPATH = os.path.join(ROOTPATH, "data_processed")
 
 for path in [PRODATAPATH]:
-    if not os.path.exists(path):
-        os.mkdir(path)
+    os.makedirs(path, exist_ok=True)
 
 
 class KuaiRandData(BaseData):

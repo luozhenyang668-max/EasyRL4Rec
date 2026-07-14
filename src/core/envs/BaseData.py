@@ -144,8 +144,7 @@ def compute_exposure_effect(dataset, df_pos, timestamp, list_feat, tau, MODEL_SA
 
     exposure_pos_df = pd.DataFrame(exposure_pos)
 
-    if not os.path.exists(os.path.dirname(exposure_path)):
-        os.mkdir(os.path.dirname(exposure_path))
+    os.makedirs(os.path.dirname(exposure_path), exist_ok=True)
     exposure_pos_df.to_csv(exposure_path, index=False)
 
     return exposure_pos

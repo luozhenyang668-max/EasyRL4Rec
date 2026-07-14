@@ -6,9 +6,9 @@ from src.core.envs.BaseEnv import BaseEnv
 sys.path.extend(["./src", "./src/DeepCTR-Torch", "./src/tianshou"])
 
 from src.core.envs.YahooR3.YahooData import YahooData
+from src.core.util.project_paths import get_dataset_root
 
-# ROOTPATH = os.path.dirname(__file__)
-ROOTPATH = "data/YahooR3"
+ROOTPATH = get_dataset_root("YahooR3")
 DATAPATH = os.path.join(ROOTPATH, "data_raw")
 PRODATAPATH = os.path.join(ROOTPATH, "data_processed")
 

@@ -4,8 +4,10 @@ import os
 import pandas as pd
 import numpy as np
 
-# CODEPATH = os.path.dirname(__file__)
-CODEPATH = "data/KuaiRand_Pure"
+from src.core.util.project_paths import get_dataset_root
+
+
+CODEPATH = get_dataset_root("KuaiRand_Pure")
 DATAPATH = os.path.join(CODEPATH, "data_raw")
 
 

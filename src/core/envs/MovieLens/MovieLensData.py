@@ -8,15 +8,14 @@ from sklearn.calibration import LabelEncoder
 sys.path.extend([".", "./src", "./src/DeepCTR-Torch", "./src/tianshou"])
 from src.core.envs.MovieLens import provide_MF_results
 from src.core.envs.BaseData import BaseData, get_distance_mat
+from src.core.util.project_paths import get_dataset_root
 
-# ROOTPATH = os.path.dirname(__file__)
-ROOTPATH = "data/MovieLens"
+ROOTPATH = get_dataset_root("MovieLens")
 DATAPATH = os.path.join(ROOTPATH, "data_raw")
 PRODATAPATH = os.path.join(ROOTPATH, "data_processed")
 
 for path in [PRODATAPATH]:
-    if not os.path.exists(path):
-        os.mkdir(path)
+    os.makedirs(path, exist_ok=True)
 
 
 class MovieLensData(BaseData):

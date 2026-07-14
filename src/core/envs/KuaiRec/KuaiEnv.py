@@ -7,9 +7,9 @@ from src.core.envs.BaseEnv import BaseEnv
 sys.path.extend(["./src", "./src/DeepCTR-Torch", "./src/tianshou"])
 
 from src.core.envs.KuaiRec.KuaiData import KuaiData
+from src.core.util.project_paths import get_dataset_root
 
-# ROOTPATH = os.path.dirname(__file__)
-ROOTPATH = "data/KuaiRec"
+ROOTPATH = get_dataset_root("KuaiRec")
 DATAPATH = os.path.join(ROOTPATH, "data_raw")
 
 
@@ -65,4 +65,3 @@ class KuaiEnv(BaseEnv):
         #     return True
 
         return False
-    

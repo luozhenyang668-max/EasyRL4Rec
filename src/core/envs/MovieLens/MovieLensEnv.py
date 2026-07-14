@@ -7,9 +7,9 @@ from src.core.envs.BaseEnv import BaseEnv
 sys.path.extend(["./src", "./src/DeepCTR-Torch", "./src/tianshou"])
 
 from src.core.envs.MovieLens.MovieLensData import MovieLensData
+from src.core.util.project_paths import get_dataset_root
 
-# ROOTPATH = os.path.dirname(__file__)
-ROOTPATH = "data/MovieLens"
+ROOTPATH = get_dataset_root("MovieLens")
 DATAPATH = os.path.join(ROOTPATH, "data_raw")
 PRODATAPATH = os.path.join(ROOTPATH, "data_processed")
 

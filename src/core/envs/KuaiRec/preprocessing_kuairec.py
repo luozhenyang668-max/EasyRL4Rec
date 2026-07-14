@@ -4,10 +4,9 @@ import os
 import pandas as pd
 import numpy as np
 
+from src.core.util.project_paths import get_dataset_root
 
-
-# CODEPATH = os.path.dirname(__file__)
-CODEPATH = "data/KuaiRec"
+CODEPATH = get_dataset_root("KuaiRec")
 DATAPATH = os.path.join(CODEPATH, "data_raw")
 
 def parse_args_processed():

@@ -12,15 +12,14 @@ from scipy.sparse import csr_matrix
 sys.path.extend([".", "./src", "./src/DeepCTR-Torch", "./src/tianshou"])
 from src.core.envs.BaseData import BaseData
 from src.core.envs.KuaiRec.preprocessing_kuairec import get_df_data
+from src.core.util.project_paths import get_dataset_root
 
-# ROOTPATH = os.path.dirname(__file__)
-ROOTPATH = "data/KuaiRec"
+ROOTPATH = get_dataset_root("KuaiRec")
 DATAPATH = os.path.join(ROOTPATH, "data_raw")
 PRODATAPATH = os.path.join(ROOTPATH, "data_processed")
 
 for path in [PRODATAPATH]:
-    if not os.path.exists(path):
-        os.mkdir(path)
+    os.makedirs(path, exist_ok=True)
 
 
 class KuaiData(BaseData):
